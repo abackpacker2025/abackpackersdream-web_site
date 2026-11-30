@@ -125,6 +125,8 @@
   .job-card .badge{display:inline-flex; align-self:flex-start; padding:4px 10px; border-radius:999px; background:#bfe8d4; color:#134e37; font-weight:700; font-size:0.8rem;}
   .job-card .open{font-size:0.88rem; font-weight:600; color:var(--meadow-deep);}
   .jobs-note{font-size:0.95rem; color:var(--ink-soft); margin:14px 0 0;}
+  .more-jobs{font:600 0.95rem var(--font-body); padding:8px 16px; margin:0 4px 0 6px; border-radius:999px; border:1px solid var(--sage-border); background:var(--cream-raised); color:var(--ink); cursor:pointer;}
+  .more-jobs:hover{background:#fff;}
   .skeleton{height:150px; border-radius:22px; background:linear-gradient(90deg, #efe8da 0%, #f8f3ea 50%, #efe8da 100%); background-size:200% 100%; animation:shimmer 1.4s ease-in-out infinite;}
   @keyframes shimmer{to{background-position:-200% 0;}}
 
@@ -444,7 +446,11 @@
     .then(function (data) {
       var jobs = (data && data.jobs) || [];
       if (!jobs.length) return noJobs("New jobs that may count show here as businesses post them.");
-      jobsEl.innerHTML = jobs.map(function (j) {
+      // A few cards, not all of them: the list pushed the rest of the page far down (owner, 30 Nov 2026).
+      // One full row on wide screens (4 across), 4 cards on 2 across, 3 on phones.
+      var cols = (getComputedStyle(jobsEl).gridTemplateColumns || "").split(" ").filter(Boolean).length || 1;
+      var shown = 0, STEP = cols >= 3 ? cols : cols === 2 ? 4 : 3;
+      function card(j) {
         var visas = [j.v417 ? "417" : "", j.v462 ? "462" : ""].filter(Boolean).join(" and ");
         var place = [j.business, [j.town, j.postcode].filter(Boolean).join(" ")].filter(Boolean).join(" · ");
         return '<a class="job-card" href="/download/?utm_source=88days&amp;utm_medium=job">' +
@@ -453,8 +459,20 @@
           '<span class="m">' + esc(place) + "</span>" +
           '<span class="m">For ' + esc(visas) + " visas</span>" +
           '<span class="row"><span class="pay">' + esc(j.pay) + '</span><span class="open">Open in the app ›</span></span></a>';
-      }).join("");
-      note.textContent = data.total > jobs.length ? "Showing the newest " + jobs.length + " of " + data.total + ". See them all in the app." : "";
+      }
+      function showMore() {
+        var next = jobs.slice(shown, shown + STEP);
+        jobsEl.insertAdjacentHTML("beforeend", next.map(card).join(""));
+        shown += next.length;
+        var total = Math.max(data.total || 0, jobs.length);
+        note.innerHTML = "Showing " + shown + " of " + total + ". " +
+          (shown < jobs.length ? '<button type="button" class="more-jobs">Show more</button> or <a href="/download/?utm_source=88days&amp;utm_medium=jobs">see them all in the app</a>.'
+            : '<a href="/download/?utm_source=88days&amp;utm_medium=jobs">See them all in the app</a>.');
+        var more = note.querySelector(".more-jobs");
+        if (more) more.addEventListener("click", showMore);
+      }
+      jobsEl.innerHTML = "";
+      showMore();
     })
     .catch(function () { noJobs("Jobs that may count are in the app."); });
 })();
