@@ -20,6 +20,20 @@
   status = 301
   force = true
 
+# Employer town pages (owner, 30 Nov 2026): built by the server (Web repo, app/api/site/employers)
+# and shown here under the site's own address. status 200 = proxy, the address bar keeps /employers/...
+[[redirects]]
+  from = "/employers"
+  to = "https://api.abackpackersdream.com.au/api/site/employers"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/employers/:slug"
+  to = "https://api.abackpackersdream.com.au/api/site/employers/:slug"
+  status = 200
+  force = true
+
 # No trailing-slash rules for the legal pages (/terms, /privacy-policy, ...): Netlify matches
 # redirects with or without the trailing slash, so "/terms -> /terms/" sent /terms/ to itself
 # in a loop. Netlify's Pretty URLs already add the slash to folder pages.
