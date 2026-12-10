@@ -34,6 +34,34 @@
   status = 200
   force = true
 
+# One address per page (Search Console, 10 Dec 2026): the Hire and Pricing pages moved from
+# hire.html / pricing.html to folder pages /hire/ and /pricing/, like every other page. Old links,
+# store listings and bookmarks get a permanent redirect.
+[[redirects]]
+  from = "/hire.html"
+  to = "/hire/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pricing.html"
+  to = "/pricing/"
+  status = 301
+  force = true
+
+# The app stores and older apps link /support/backpacker and /support/employer: one support page.
+[[redirects]]
+  from = "/support/backpacker"
+  to = "/support/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/support/employer"
+  to = "/support/"
+  status = 301
+  force = true
+
 # No trailing-slash rules for the legal pages (/terms, /privacy-policy, ...): Netlify matches
 # redirects with or without the trailing slash, so "/terms -> /terms/" sent /terms/ to itself
 # in a loop. Netlify's Pretty URLs already add the slash to folder pages.
