@@ -49,6 +49,19 @@
   status = 301
   force = true
 
+# Retired checker URL. Old links go home.
+[[redirects]]
+  from = "/88-days"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/88-days/*"
+  to = "/"
+  status = 301
+  force = true
+
 # The app stores and older apps link /support/backpacker and /support/employer: one support page.
 [[redirects]]
   from = "/support/backpacker"
