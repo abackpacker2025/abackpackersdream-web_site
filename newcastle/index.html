@@ -36,7 +36,7 @@
 }
 </script>
 <style>
-  /* The 88 days page (owner, 26 Nov 2026). Shares legal.css's nav, footer and colours. */
+  /* Shares legal.css's nav, footer and colours. */
   .d88{padding:0 0 72px;}
   .d88-hero{position:relative; overflow:hidden; background:#16261b; color:#f5efe3; padding:clamp(44px, 7vw, 84px) 0 clamp(120px, 14vw, 150px);}
   .d88-hero::before{content:""; position:absolute; inset:0; background:radial-gradient(900px 420px at 85% 10%, rgba(110,164,87,0.35), transparent 60%), radial-gradient(700px 380px at 0% 100%, rgba(201,112,63,0.22), transparent 60%);}
@@ -127,7 +127,7 @@
   @media (prefers-reduced-motion: reduce){ .skeleton{animation:none;} .job-card{transition:none;} }
 </style>
 <style>
-  /* Newcastle page for backpackers (owner, 9 Dec 2026): reuses the 88 days page's styles above. */
+  /* Newcastle page for backpackers (owner, 9 Dec 2026). */
   .town-cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px;}
   .town-card{background:var(--cream-raised); border:1px solid var(--line); border-radius:22px; padding:22px;}
   .town-card h3{font-family:var(--font-body); font-weight:700; font-size:1.1rem; margin:0 0 6px; color:var(--ink);}
@@ -144,7 +144,6 @@
     <a class="brand" href="/"><img class="logo-mark" src="/img/logo.png" alt="A Backpacker's Dream logo" />A Backpacker's Dream</a>
     <nav class="links" aria-label="Main">
       <a href="/#path">The Journey</a>
-      <a href="/88-days/">88 days</a>
       <a href="/hire/">Backpacker Hire</a>
     </nav>
     <div class="nav-cta">
@@ -165,7 +164,7 @@
   <div class="wrap">
     <section class="checker" aria-labelledby="jobs-title">
       <h2 id="jobs-title">Jobs near Newcastle</h2>
-      <p class="section-lede">Open jobs within about 80 km of Newcastle whose work and postcode are on the Home Affairs lists, so they may also count for your 88 days. Open one in the app to see the details and apply.</p>
+      <p class="section-lede">Open jobs within about 80 km of Newcastle. Open one in the app to see the details and apply.</p>
       <div class="jobs-grid" id="jobs"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
       <p class="jobs-note" id="jobs-note"></p>
     </section>
@@ -205,7 +204,6 @@
         <li><span>A local SIM card.</span></li>
         <li><span>Read your visa’s work conditions. <a href="https://immi.homeaffairs.gov.au" target="_blank" rel="noopener">Home Affairs</a></span></li>
         <li><span>Your super fund details, for your employer.</span></li>
-        <li><span>Planning a 2nd or 3rd year visa? Check which work counts with our <a href="/88-days/">88 days checker</a>.</span></li>
       </ul>
     </section>
 
@@ -218,7 +216,7 @@
       </div>
     </section>
 
-    <p class="disclaimer">General information only, not migration advice. Jobs, stays and venues are posted by businesses or come from public sources; confirm details with the business before you go.</p>
+    <p class="disclaimer">Jobs, stays and venues are posted by businesses. Confirm the details with the business before you go.</p>
   </div>
 </main>
 
@@ -233,7 +231,6 @@
         <h4>Backpacker</h4>
         <ul>
           <li><a href="/#path">Jobs</a></li>
-          <li><a href="/88-days/">88 days checker</a></li>
           <li><a href="/newcastle/">Working in Newcastle</a></li>
           <li><a href="/employers/">Employers by town</a></li>
           <li><a href="/#path">Accommodation</a></li>

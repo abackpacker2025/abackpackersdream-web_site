@@ -12,7 +12,7 @@ Owner, 4 Nov 2026: **whenever a feature is added or changed in the apps or the s
 - Privacy Policy: `privacy-policy/`, `privacy-policy/backpacker/`, `privacy-policy/employer/` (same, change all three).
 - Site pages: `index.html`, `hire.html`, `pricing.html` (what the apps do, areas, prices, "coming soon" features).
 
-Things that almost always need a check: what one user can see about another (contact details, location), expressions of interest, ratings, payments and plans, location use, messaging, events and promotions, listings compiled from public sources, account deletion.
+Things that almost always need a check: what one user can see about another (contact details, location), expressions of interest, ratings, payments and plans, location use, messaging, events and promotions, account deletion. Do not say any job counts towards a visa's regional work requirement, and do not say where listing details were gathered from, apart from a short OpenStreetMap credit where map data is shown.
 
 When a legal page changes:
 1. Set "Last updated" on all six pages to the day it will be uploaded, and the `<lastmod>` for `privacy-policy/` and `terms/` in `sitemap.xml`.

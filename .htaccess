@@ -16,6 +16,9 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://abackpackersdream.com.au%{REQUEST_URI} [R=301,L]
 
+# Retired checker URL. Old links go home.
+RewriteRule ^88-days(/.*)?$ / [R=301,L]
+
 RewriteRule ^privacy-policy$ /privacy-policy/ [R=301,L]
 RewriteRule ^terms$ /terms/ [R=301,L]
 RewriteRule ^privacy-policy/(backpacker|employer)$ /privacy-policy/$1/ [R=301,L]
