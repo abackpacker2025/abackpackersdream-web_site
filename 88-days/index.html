@@ -199,7 +199,7 @@
     </section>
 
     <aside class="heads-up" aria-label="Rule change coming">
-      <p><strong>Heads up:</strong> Home Affairs currently says that, from 1 March 2027, a second visa may need four months of specified work instead of three, and some applicants may need to register and be invited before they apply. UK passport holders are currently exempt. Registration opened on 1 December 2026. Home Affairs currently says the earlier rules may still apply if you finish the specified work and lodge a valid application by 28 February 2027. Always check current Home Affairs eligibility rules. <a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news" target="_blank" rel="noopener">Home Affairs news</a></p>
+      <p><strong>Heads up:</strong> Home Affairs currently says that, from 1 March 2027, a second visa may need four months of specified work instead of three, and some applicants may need to register and be invited before they apply. UK passport holders are currently exempt. Registrations for 2026–27 opened on 1 December 2026 and close on 14 June 2027. Home Affairs currently says the earlier rules may still apply if you finish the specified work, meet all other eligibility requirements, and lodge a valid application by 28 February 2027 (23:59 AEDT, Canberra time). Always check current Home Affairs eligibility rules. <a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news" target="_blank" rel="noopener">Home Affairs news</a></p>
     </aside>
 
     <section class="d88-section" aria-labelledby="jobs-title">
@@ -213,7 +213,7 @@
       <h2 id="how-title">How specified work is described</h2>
       <p class="section-lede">Home Affairs uses “specified work” for some second and third Working Holiday or Work and Holiday visas. The notes below are general information from the Home Affairs pages last copied for this checker. Always check current Home Affairs eligibility rules.</p>
       <div class="facts">
-        <div class="fact"><p class="big">88 days</p><p>Home Affairs currently describes 3 months of specified work as at least 88 calendar days for some second-visa applications lodged under the current rules. From 1 March 2027, Home Affairs currently says a second visa may need 4 months (120 days), unless a transitional rule or an exemption applies.</p></div>
+        <div class="fact"><p class="big">88 days</p><p>Home Affairs currently describes 3 months of specified work as at least 88 calendar days for some second-visa applications lodged under the current rules. From 1 March 2027, Home Affairs currently says a second visa may need four months, unless a transitional rule or an exemption applies.</p></div>
         <div class="fact"><p class="big">179 days</p><p>Home Affairs currently describes 6 months of specified work as 179 calendar days for some third-visa applications. Always check current Home Affairs eligibility rules.</p></div>
         <div class="fact"><p class="big">Full time</p><p>Home Affairs currently says you may need the same number of days or shifts a full-time employee in that job would work in that time. Work may be split across employers. Always check current Home Affairs eligibility rules.</p></div>
         <div class="fact"><p class="big">Paid right</p><p>Home Affairs currently says specified work must be paid at the correct legal wage. Keep your payslips. Volunteer bushfire or disaster recovery work may be an exception. Always check current Home Affairs eligibility rules.</p></div>
@@ -234,11 +234,11 @@
             <tr><td>Mining</td><td>May count in Regional Australia</td><td>Not listed as specified work</td></tr>
             <tr><td>Tourism and hospitality</td><td>May count in Northern or Remote and Very Remote Australia</td><td>May count in Northern or Remote and Very Remote Australia</td></tr>
             <tr><td>Bushfire recovery (after 31 July 2019)</td><td>May count in bushfire declared areas</td><td>May count in bushfire declared areas</td></tr>
-            <tr><td>Flood, cyclone or storm recovery (from 31 December 2021)</td><td>May count in natural disaster declared areas</td><td>May count in natural disaster declared areas</td></tr>
+            <tr><td>Flood, cyclone or storm recovery (after 31 December 2021)</td><td>May count in natural disaster declared areas</td><td>May count in natural disaster declared areas</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="disclaimer">Home Affairs currently describes farm work as including harvesting and packing fruit and vegetables, pruning and trimming vines and trees for commercial crops, and working with animals (for example shearing, milking and meat processing). General gardening is not listed as that farm work. Always check current Home Affairs eligibility rules.</p>
+      <p class="disclaimer">Home Affairs currently describes farm work as including harvesting and packing fruit and vegetables, pruning and trimming vines and trees for commercial crops, and working with animals (for example shearing, milking and meat processing). General gardening is not listed as that farm work. Secondary processing (such as winemaking, brewing, distillation or milling) is also excluded. Always check current Home Affairs eligibility rules.</p>
     </section>
 
     <section class="d88-section" aria-labelledby="faq-title">
@@ -340,7 +340,7 @@
   var AREA_WORDS = { remote: "Remote and Very Remote Australia", northern: "Northern Australia", regional: "Regional Australia", bushfire: "Bushfire declared area", disaster: "Natural disaster declared area" };
   var SHORT = { plant_animal: "farm", construction: "construction", fishing: "fishing", tree_farming: "tree farming", mining: "mining", tourism_hospitality: "hospitality", bushfire_recovery: "bushfire recovery", disaster_recovery: "disaster recovery" };
   // When recovery work started being listed (Home Affairs specified work pages).
-  var SINCE = { bushfire_recovery: " (after 31 July 2019)", disaster_recovery: " (from 31 December 2021)" };
+  var SINCE = { bushfire_recovery: " (after 31 July 2019)", disaster_recovery: " (after 31 December 2021)" };
   var REC_DATED = { "bushfire recovery": "bushfire recovery work after 31 July 2019", "disaster recovery": "disaster recovery work after 31 December 2021" };
   var CHECK = " Always check current Home Affairs eligibility rules.";
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -460,7 +460,7 @@
           '<span class="badge">May count towards specified work</span>' +
           '<span class="t">' + esc(j.name) + "</span>" +
           '<span class="m">' + esc(place) + "</span>" +
-          '<span class="m">Listed for ' + esc(visas) + " visas</span>" +
+          '<span class="m">May count for ' + esc(visas) + " visas</span>" +
           '<span class="row"><span class="pay">' + esc(j.pay) + '</span><span class="open">Open in the app ›</span></span></a>';
       }
       function showMore() {
